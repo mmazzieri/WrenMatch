@@ -6,4 +6,6 @@ WrenMatch is a native app on Android (Kotlin, Jetpack Compose, Media3) and iOS (
 
 Status: the app started in MusicCraft and was moved here; it is not in the stores yet.
 
+Anyone may publish the app under another name, icon, identifier and synchronisation address, from a file kept outside this repository: see "Another brand" in [docs/mobile.md](docs/mobile.md).
+
 Copyright © 2026 Mauro Mazzieri. Licensed under the MIT License or the Apache License 2.0, at your option: see [LICENSE-MIT](LICENSE-MIT) and [LICENSE-APACHE](LICENSE-APACHE). The name WrenMatch is not covered by the licence.

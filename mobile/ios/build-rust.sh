@@ -1,6 +1,6 @@
 #!/bin/sh
-# Builds musiccraft-ffi (crates/ffi) as a static library for the platform Xcode is building:
-# build/rust/<platform>/libmusiccraft_ffi.a. Needs rustup with the iOS targets:
+# Builds wrenmatch-ffi (crates/ffi) as a static library for the platform Xcode is building:
+# build/rust/<platform>/libwrenmatch_ffi.a. Needs rustup with the iOS targets:
 #   rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
 set -eu
 export PATH="$HOME/.cargo/bin:$PATH"
@@ -24,8 +24,8 @@ mkdir -p "$out"
 libs=""
 for target in $targets; do
   # Xcode's own settings would steer cargo's linker and SDK choice; cargo picks its own.
-  env -u SDKROOT -u IPHONEOS_DEPLOYMENT_TARGET cargo build --release -p musiccraft-ffi --target "$target"
-  libs="$libs target/$target/release/libmusiccraft_ffi.a"
+  env -u SDKROOT -u IPHONEOS_DEPLOYMENT_TARGET cargo build --release -p wrenmatch-ffi --target "$target"
+  libs="$libs target/$target/release/libwrenmatch_ffi.a"
 done
 # shellcheck disable=SC2086
-lipo -create $libs -output "$out/libmusiccraft_ffi.a"
+lipo -create $libs -output "$out/libwrenmatch_ffi.a"

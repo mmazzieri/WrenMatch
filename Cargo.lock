@@ -339,18 +339,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "musiccraft-ffi"
-version = "1.1.0"
-dependencies = [
- "jni",
- "musiccraft-library",
- "serde",
- "serde_json",
- "tempfile",
- "unicode-normalization",
-]
-
-[[package]]
 name = "musiccraft-library"
 version = "1.1.0"
 source = "git+https://github.com/mmazzieri/musiccraft?rev=39d70755e18351a8dd9dc35d41d65ed806dfae64#39d70755e18351a8dd9dc35d41d65ed806dfae64"
@@ -789,6 +777,18 @@ name = "windows_x86_64_msvc"
 version = "0.42.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9aec5da331524158c6d1a4ac0ab1541149c0b9505fde06423b02f5ef0106b9f0"
+
+[[package]]
+name = "wrenmatch-ffi"
+version = "1.1.0"
+dependencies = [
+ "jni",
+ "musiccraft-library",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "unicode-normalization",
+]
 
 [[package]]
 name = "zlib-rs"

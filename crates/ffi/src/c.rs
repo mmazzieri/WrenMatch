@@ -1,24 +1,24 @@
 //! [`crate::call`] for C and Swift.
 //!
 //! ```c
-//! char *musiccraft_call(const char *request);   // JSON in, JSON out
-//! void musiccraft_free(char *answer);           // every answer, once
+//! char *wrenmatch_call(const char *request);   // JSON in, JSON out
+//! void wrenmatch_free(char *answer);           // every answer, once
 //! ```
 //!
-//! The header is `mobile/ios/MusicCraft/MusicCraftCore.h`.
+//! The header is `mobile/ios/WrenMatch/WrenMatchCore.h`.
 #![allow(unsafe_code)]
 
 use std::ffi::{CStr, CString, c_char};
 
 /// Runs one request. `request` is a NUL-terminated UTF-8 string; a null pointer or text that is
 /// not UTF-8 is answered with an error. The answer is never null and is given back to
-/// [`musiccraft_free`].
+/// [`wrenmatch_free`].
 ///
 /// # Safety
 ///
 /// `request` is null or points to a NUL-terminated string that stays valid during the call.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn musiccraft_call(request: *const c_char) -> *mut c_char {
+pub unsafe extern "C" fn wrenmatch_call(request: *const c_char) -> *mut c_char {
     let input = if request.is_null() {
         None
     } else {
@@ -33,15 +33,15 @@ pub unsafe extern "C" fn musiccraft_call(request: *const c_char) -> *mut c_char 
     CString::new(answer).map_or(std::ptr::null_mut(), CString::into_raw)
 }
 
-/// Frees an answer of [`musiccraft_call`]. A null pointer is ignored.
+/// Frees an answer of [`wrenmatch_call`]. A null pointer is ignored.
 ///
 /// # Safety
 ///
-/// `answer` is null or a pointer `musiccraft_call` returned and that was not freed before.
+/// `answer` is null or a pointer `wrenmatch_call` returned and that was not freed before.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn musiccraft_free(answer: *mut c_char) {
+pub unsafe extern "C" fn wrenmatch_free(answer: *mut c_char) {
     if !answer.is_null() {
-        // SAFETY: the pointer came from `CString::into_raw` in `musiccraft_call` and is freed once.
+        // SAFETY: the pointer came from `CString::into_raw` in `wrenmatch_call` and is freed once.
         drop(unsafe { CString::from_raw(answer) });
     }
 }

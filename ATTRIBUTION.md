@@ -6,7 +6,10 @@ WrenMatch is the phone app of MusicCraft (https://github.com/mmazzieri/musiccraf
 
 | File | Source | License |
 |---|---|---|
-| The app's icons, `mobile/android/app/src/main/res/mipmap-*/` and `mobile/ios/MusicCraft/Assets.xcassets/AppIcon.appiconset/` (an engraved nightingale on a blue tile) | Made for MusicCraft by Mauro Mazzieri with Google Gemini (image generation, November 2026), scaled by MusicCraft's `tools/icons.py` | MIT OR Apache-2.0 |
+| `assets/wrenmatch-source.jpeg` (an engraved wren singing on a tuning fork, on a dark teal tile) | Made for WrenMatch by Mauro Mazzieri with Google Gemini (image generation, December 2026) | MIT OR Apache-2.0 |
+| `mobile/brand/wrenmatch/res/` (the app's icons) | Trimmed and scaled from it by `tools/icons.py` | MIT OR Apache-2.0 |
+| `mobile/brand/example/res/` (a white ring on a blue tile: the example brand's icon) | Drawn by a script for CranePurse (https://github.com/mmazzieri/CranePurse), by the same author | MIT OR Apache-2.0 |
+| `mobile/brand/`, `mobile/ios/generate.sh` and the brand reader in `mobile/android/app/build.gradle.kts` | From CranePurse, by the same author | MIT OR Apache-2.0 |
 | The Android player's buttons | Drawn in code, `mobile/android/…/Glyphs.kt` | MIT OR Apache-2.0 |
 
 ## Dependencies

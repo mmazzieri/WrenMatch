@@ -1,5 +1,5 @@
 [package]
-name = "musiccraft-ffi"
+name = "wrenmatch-ffi"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
