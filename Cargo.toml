@@ -1,0 +1,37 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/mmazzieri/WrenMatch"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+todo = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+
+[workspace.dependencies]
+# The library is MusicCraft's, at one commit of its main branch: a fix to it is made in MusicCraft
+# first, and this commit then moves. See AGENTS.md.
+musiccraft-library = { git = "https://github.com/mmazzieri/musiccraft", rev = "39d70755e18351a8dd9dc35d41d65ed806dfae64" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+unicode-normalization = "0.1"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"

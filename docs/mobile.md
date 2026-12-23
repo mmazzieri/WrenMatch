@@ -1,8 +1,8 @@
 # The phone apps
 
 `mobile/android` (Kotlin, Jetpack Compose, Media3) and `mobile/ios` (SwiftUI, AVFoundation) are thin
-apps on MusicCraft's own library: the same Rust code as the desktop reads and merges the shared folder's
-catalogue, so a phone is one more computer in [the library folder](library-format.md). It writes only its
+apps on the library of [MusicCraft](https://github.com/mmazzieri/musiccraft), taken at one commit of its `main`: the same Rust code as the desktop reads and merges the shared folder's
+catalogue, so a phone is one more computer in [the library folder](https://github.com/mmazzieri/musiccraft/blob/main/docs/library-format.md). It writes only its
 own three files, with a random device id it makes once.
 
 What they do in this first version: choose the MusicCraft folder, show albums, songs (with a search) and
@@ -76,8 +76,8 @@ cd mobile/ios && xcodegen generate && open MusicCraft.xcodeproj
 ```
 
 To try the Android app, it goes through Google Play's internal testing track: the `Play internal
-testing` workflow builds the bundle signed with the upload key and sends it there, for every change
-on `main` and by hand on any branch (Actions › Play internal testing › Run workflow), and the
+testing` workflow builds the bundle signed with the upload key and sends it there, by hand on any
+branch (Actions › Play internal testing › Run workflow), and the
 testers get it as an update from Play. The secrets it needs are listed at the top of
 `.github/workflows/play.yml`; the first bundle of a new app is uploaded by hand in Play Console,
 from the workflow's artifact.

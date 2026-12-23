@@ -1,23 +1,16 @@
 name: Play internal testing
 
 # Builds the Android app signed with the upload key and sends it to Google Play's internal
-# testing track, where the people in its testers list get it as an update. It runs for every
-# change of the app on main, and by hand on any branch, so that a pull request can be tried on a
-# phone before it is merged (Actions › Play internal testing › Run workflow, choosing the branch).
+# testing track, where the people in its testers list get it as an update. It is run by hand, on
+# any branch, so that a pull request can be tried on a phone before it is merged (Actions › Play
+# internal testing › Run workflow, choosing the branch). Running it for every change on main waits
+# for the app to exist in Play Console and for the secrets below.
 #
 # Secrets: PLAY_UPLOAD_KEYSTORE (the upload keystore, base64), PLAY_UPLOAD_KEYSTORE_PASSWORD,
 # PLAY_UPLOAD_KEY_ALIAS, PLAY_UPLOAD_KEY_PASSWORD, PLAY_SERVICE_ACCOUNT_JSON (a service account
 # with release rights on the app in Play Console). Without the last one the bundle is built and
 # kept as an artifact, for the first upload, which Play takes only by hand.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "mobile/android/**"
-      - "crates/ffi/**"
-      - "crates/library/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
   workflow_dispatch:
     inputs:
       status:

@@ -1,0 +1,7 @@
+/target
+/dist
+/plan
+/shots
+.DS_Store
+/.claude
+/private
