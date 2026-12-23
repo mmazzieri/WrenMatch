@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MusicCraft</string>
     <string name="welcome">Choose your MusicCraft folder: the one with Music and Library inside, that your computers share. On a phone it can be in a sync app that offers its folders to other apps, or on the phone itself.</string>
     <string name="choose_folder">Choose the folder</string>
     <string name="change_folder">Change folder</string>
@@ -28,5 +27,5 @@
     <string name="unknown_album">Unknown album</string>
     <string name="unreadable">Some files could not be read: %1$s</string>
     <string name="artists">Artists</string>
-    <string name="car_no_folder">Open MusicCraft on the phone and choose the folder</string>
+    <string name="car_no_folder">Open the app on the phone and choose the folder</string>
 </resources>

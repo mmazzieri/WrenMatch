@@ -1,6 +1,7 @@
-# The Xcode project is made from this file by XcodeGen (https://github.com/yonaskolb/XcodeGen):
-#   brew install xcodegen && xcodegen generate && open MusicCraft.xcodeproj
-name: MusicCraft
+# The Xcode project is made from this file by XcodeGen (https://github.com/yonaskolb/XcodeGen), through
+# generate.sh, which adds the brand (docs/mobile.md, "Another brand"):
+#   brew install xcodegen && ./generate.sh && open WrenMatch.xcodeproj
+name: WrenMatch
 options:
   bundleIdPrefix: it.mauromazzieri
   deploymentTarget:
@@ -12,31 +13,33 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
-  MusicCraft:
+  WrenMatch:
     type: application
     platform: iOS
     sources:
-      - path: MusicCraft
+      - path: WrenMatch
+      # The icon, written there by generate.sh.
+      - path: build/brand/Brand.xcassets
     preBuildScripts:
-      - name: Build musiccraft-ffi
+      - name: Build wrenmatch-ffi
         script: '"$SRCROOT/build-rust.sh"'
         basedOnDependencyAnalysis: false
     dependencies:
       - sdk: Security.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: it.mauromazzieri.musiccraft
-        SWIFT_OBJC_BRIDGING_HEADER: MusicCraft/MusicCraft-Bridging-Header.h
+        PRODUCT_BUNDLE_IDENTIFIER: ${BRAND_BUNDLE_ID}
+        SWIFT_OBJC_BRIDGING_HEADER: WrenMatch/WrenMatch-Bridging-Header.h
         LIBRARY_SEARCH_PATHS: $(SRCROOT)/build/rust/$(PLATFORM_NAME)
-        OTHER_LDFLAGS: -lmusiccraft_ffi
+        OTHER_LDFLAGS: -lwrenmatch_ffi
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
         # The script runs cargo, which writes in the repository's target folder.
         ENABLE_USER_SCRIPT_SANDBOXING: NO
     info:
-      path: MusicCraft/Info.plist
+      path: WrenMatch/Info.plist
       properties:
-        CFBundleDisplayName: MusicCraft
+        # generate.sh writes CFBundleDisplayName and ServiceURL, from the brand.
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, it]
         UIBackgroundModes: [audio]

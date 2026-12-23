@@ -61,13 +61,13 @@ jobs:
           RUN: ${{ github.run_number }}
         run: |
           # Grows with every run of this workflow, on every branch.
-          export MUSICCRAFT_VERSION_CODE=$((100 + RUN))
+          export WRENMATCH_VERSION_CODE=$((100 + RUN))
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           ./gradlew --no-daemon bundleRelease
           rm -f "$RUNNER_TEMP/upload.jks"
       - uses: actions/upload-artifact@v4
         with:
-          name: musiccraft-android-play
+          name: wrenmatch-android-play
           path: mobile/android/app/build/outputs/bundle/release/*.aab
       - name: Check for the Play account
         id: play
@@ -86,7 +86,7 @@ jobs:
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: it.mauromazzieri.musiccraft
+          packageName: it.mauromazzieri.wrenmatch
           releaseFiles: mobile/android/app/build/outputs/bundle/release/*.aab
           releaseName: ${{ steps.play.outputs.name }}
           track: internal

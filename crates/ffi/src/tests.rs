@@ -106,10 +106,10 @@ fn junk_never_panics() {
     // SAFETY: a valid string in, and the answer freed once.
     #[allow(unsafe_code)]
     unsafe {
-        let answer = crate::c::musiccraft_call(request.as_ptr());
+        let answer = crate::c::wrenmatch_call(request.as_ptr());
         assert!(std::ffi::CStr::from_ptr(answer).to_str().unwrap().contains("\"ok\""));
-        crate::c::musiccraft_free(answer);
-        assert!(!crate::c::musiccraft_call(std::ptr::null()).is_null());
+        crate::c::wrenmatch_free(answer);
+        assert!(!crate::c::wrenmatch_call(std::ptr::null()).is_null());
     }
 }
 

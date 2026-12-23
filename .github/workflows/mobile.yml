@@ -6,7 +6,7 @@ on:
   pull_request:
     paths:
       - "mobile/**"
-      - "crates/ffi/**"
+      - "crates/**"
       - "Cargo.toml"
       - "Cargo.lock"
       - ".github/workflows/mobile.yml"
@@ -14,7 +14,7 @@ on:
     branches: [main]
     paths:
       - "mobile/**"
-      - "crates/ffi/**"
+      - "crates/**"
       - "Cargo.toml"
       - "Cargo.lock"
   workflow_dispatch:
@@ -44,8 +44,28 @@ jobs:
           ./gradlew --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: musiccraft-android-debug
+          name: wrenmatch-android-debug
           path: mobile/android/app/build/outputs/apk/debug/*.apk
+      - name: Build under another brand and check what reaches the app
+        working-directory: mobile/android
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2"
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          config=app/build/generated/source/buildConfig/debug/it/mauromazzieri/wrenmatch/BuildConfig.java
+          icon=res/mipmap-xxxhdpi-v4/ic_launcher.png
+          check() { # brand file, name, identifier, service address
+            ./gradlew --no-daemon assembleDebug -Pbrand="$1"
+            "$aapt2" dump badging "$apk" > badging.txt
+            id="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" badging.txt)"
+            [ "$id" = "$3" ] || { echo "wrong identifier: $id"; exit 1; }
+            grep -qxF "application-label:'$2'" badging.txt || { echo "wrong name"; cat badging.txt; exit 1; }
+            grep -qF "SERVICE_URL = \"$4\";" "$config" || { echo "wrong service"; cat "$config"; exit 1; }
+            unzip -p "$apk" "$icon" | cmp - "$(dirname "$1")/res/mipmap-xxxhdpi/ic_launcher.png" \
+              || { echo "wrong icon"; exit 1; }
+          }
+          check ../brand/example/brand.properties "Example Player" org.example.player https://sync.example.org
+          check ../brand/wrenmatch/brand.properties WrenMatch it.mauromazzieri.wrenmatch ""
 
   ios:
     runs-on: macos-latest
@@ -57,10 +77,23 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Install XcodeGen
         run: brew install xcodegen
-      - name: Build the app for the simulator
+      - name: Build under another brand and check what reaches the app
         working-directory: mobile/ios
         run: |
-          xcodegen generate
-          xcodebuild -project MusicCraft.xcodeproj -scheme MusicCraft \
-            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
-            CODE_SIGNING_ALLOWED=NO build
+          build() { # brand file, name, identifier, service address
+            ./generate.sh "$1"
+            xcodebuild -project WrenMatch.xcodeproj -scheme WrenMatch -derivedDataPath build/xcode \
+              -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
+              CODE_SIGNING_ALLOWED=NO build
+            app=build/xcode/Build/Products/Debug-iphonesimulator/WrenMatch.app
+            says() { # key, value
+              got="$(plutil -extract "$1" raw -o - "$app/Info.plist")"
+              [ "$got" = "$2" ] || { echo "wrong $1: $got"; exit 1; }
+            }
+            says CFBundleDisplayName "$2"
+            says CFBundleIdentifier "$3"
+            says ServiceURL "$4"
+            [ -f "$app/Assets.car" ] || { echo "no icon"; exit 1; }
+          }
+          build ../brand/example/brand.properties "Example Player" org.example.player-ios https://sync.example.org
+          build ../brand/wrenmatch/brand.properties WrenMatch it.mauromazzieri.wrenmatch ""
