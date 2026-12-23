@@ -6,7 +6,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// The library the app shares with the desktop, built by cargo-ndk from crates/ffi.
+// The bridge to the library that the app shares with the desktop, built by cargo-ndk from crates/ffi.
 val rustLibs = layout.buildDirectory.dir("rust/jniLibs")
 val repository = rootDir.resolve("../..")
 
@@ -19,7 +19,7 @@ val buildRust by tasks.registering(Exec::class) {
         "build", "--release", "-p", "musiccraft-ffi",
     )
     inputs.dir(repository.resolve("crates/ffi"))
-    inputs.dir(repository.resolve("crates/library"))
+    inputs.file(repository.resolve("Cargo.toml"))
     inputs.file(repository.resolve("Cargo.lock"))
     outputs.dir(out)
 }
